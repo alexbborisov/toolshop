@@ -4,11 +4,13 @@ export class LoginPage {
   readonly email: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
+  readonly error: Locator;
 
   constructor(private readonly page: Page) {
     this.email = page.getByTestId("email");
     this.password = page.getByTestId("password");
     this.loginButton = page.getByTestId("login-submit");
+    this.error = page.getByTestId("login-error");
   }
 
   async open() {

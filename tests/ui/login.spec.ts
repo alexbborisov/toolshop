@@ -19,4 +19,17 @@ test.describe("Login", () => {
       `${newUser.first_name} ${newUser.last_name}`,
     );
   });
+
+  test("customer cannot log in with a wrong password", async ({
+    page,
+    newUser,
+  }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await loginPage.login(newUser.email, "Wrong-password1!");
+
+    await expect(loginPage.error).toHaveText("Invalid email or password");
+    await expect(page).toHaveURL("/auth/login");
+  });
 });
