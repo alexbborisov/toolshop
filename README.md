@@ -2,6 +2,8 @@
 
 My portfolio project: automated tests for [Toolshop](https://practicesoftwaretesting.com), a public practice shop, built with Playwright and TypeScript.
 
+Toolshop also has a [buggy version](https://with-bugs.practicesoftwaretesting.com). The same tests run on both: they pass on the correct shop and fail where the buggy one is broken.
+
 ## My approach
 
 A passing test should tell me that the shop works correctly. For that, the test has to know the right answer before it looks at the page.
@@ -27,34 +29,44 @@ Next: cart, products and checkout.
 
 You need Node.js 20 or newer.
 
+**1. Install the project**
+
 ```bash
 git clone https://github.com/alexbborisov/toolshop.git
 cd toolshop
 npm ci
 npx playwright install chromium
+```
+
+**2. Run the tests on the correct shop.** They should all pass.
+
+```bash
 npx playwright test
 ```
 
-To watch the tests step by step:
+**3. Run the same tests on the buggy shop.** Some should fail, because they found a bug.
 
 ```bash
-npx playwright test --ui
+SHOP=buggy npx playwright test
 ```
 
-To open the report from the last run:
+**4. Open the report** to see what failed, with screenshots.
 
 ```bash
 npx playwright show-report
 ```
 
+To watch the tests step by step, add `--ui` to either test command.
+
 ## How it is built
 
-| Folder | What it does |
+| Folder or file | What it does |
 | --- | --- |
 | `tests` | The tests and their checks |
 | `pages` | Page objects: locators and actions, no checks |
 | `fixtures` | What a test needs before it starts, such as a new customer |
 | `api` | Calls to the Toolshop API, used to prepare test data |
+| `shop.ts` | The addresses and settings of the correct and the buggy shop |
 
 - **Every test gets a new customer** from a fixture, so tests can run in parallel and in any order.
 - **Setup goes through the API, the behaviour under test goes through the browser.** It is faster, and a failure points to the right place.
