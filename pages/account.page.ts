@@ -6,6 +6,6 @@ export class AccountPage {
 
   constructor(page: Page) {
     this.title = page.getByTestId("page-title");
-    this.userMenu = page.getByTestId("nav-menu");
+    this.userMenu = page.getByTestId(/^nav-(user-)?menu$/);
   }
 }

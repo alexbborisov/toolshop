@@ -1,4 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
+import { shop } from "../shop";
 
 export class LoginPage {
   readonly email: Locator;
@@ -14,7 +15,7 @@ export class LoginPage {
   }
 
   async open() {
-    await this.page.goto("/auth/login");
+    await this.page.goto(`${shop.pathPrefix}/auth/login`);
   }
 
   async login(email: string, password: string) {

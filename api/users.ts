@@ -1,18 +1,21 @@
 import { randomUUID } from "node:crypto";
 import type { APIRequestContext } from "@playwright/test";
-
-const API_URL = "https://api.practicesoftwaretesting.com";
+import { shop } from "../shop";
 
 export async function registerUser(request: APIRequestContext) {
-  const id = randomUUID().slice(0, 8);
+  // Letters only, because the buggy shop rejects numbers and dashes in a last name
+  const id = randomUUID()
+    .slice(0, 8)
+    .replace(/\d/g, (digit) => "ghijklmnop"[Number(digit)]);
   const user = {
     first_name: "Test",
-    last_name: `Customer-${id}`,
+    last_name: `Customer${id}`,
     email: `test-${id}@example.com`,
     password: `Aa1!${id}`,
+    ...shop.requiredUserFields,
   };
 
-  const response = await request.post(`${API_URL}/users/register`, {
+  const response = await request.post(`${shop.apiUrl}/users/register`, {
     data: user,
   });
 
@@ -31,7 +34,7 @@ export async function failLogin(
   times: number,
 ) {
   for (let attempt = 1; attempt <= times; attempt++) {
-    const response = await request.post(`${API_URL}/users/login`, {
+    const response = await request.post(`${shop.apiUrl}/users/login`, {
       data: { email, password: "Wrong-password1!" },
     });
 

@@ -14,11 +14,12 @@ test.describe("Login", () => {
     await loginPage.open();
     await loginPage.login(newUser.email, newUser.password);
 
-    await expect(page).toHaveURL("/account");
+    await expect(page).toHaveURL(/\/account$/);
     await expect(accountPage.title).toHaveText("My account");
-    await expect(accountPage.userMenu).toHaveText(
-      `${newUser.first_name} ${newUser.last_name}`,
-    );
+    await expect(
+      accountPage.userMenu,
+      "Menu should show the name of the customer who logged in",
+    ).toHaveText(`${newUser.first_name} ${newUser.last_name}`);
   });
 
   test("customer cannot log in with a wrong password", async ({
@@ -31,7 +32,7 @@ test.describe("Login", () => {
     await loginPage.login(newUser.email, "Wrong-password1!");
 
     await expect(loginPage.error).toHaveText("Invalid email or password");
-    await expect(page).toHaveURL("/auth/login");
+    await expect(page).toHaveURL(/\/auth\/login$/);
   });
 
   test("customer can still log in after 2 wrong passwords", async ({
@@ -45,7 +46,7 @@ test.describe("Login", () => {
     await loginPage.open();
     await loginPage.login(newUser.email, newUser.password);
 
-    await expect(page).toHaveURL("/account");
+    await expect(page).toHaveURL(/\/account$/);
   });
 
   test("account locks after 3 wrong passwords", async ({
@@ -59,7 +60,10 @@ test.describe("Login", () => {
     await loginPage.open();
     await loginPage.login(newUser.email, newUser.password);
 
-    await expect(loginPage.error).toHaveText(
+    await expect(
+      loginPage.error,
+      "Account should be locked after 3 wrong passwords, even with the correct password",
+    ).toHaveText(
       "Account locked, too many failed attempts. Please contact the administrator.",
     );
   });
