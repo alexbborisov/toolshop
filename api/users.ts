@@ -4,10 +4,10 @@ import type { APIRequestContext } from "@playwright/test";
 const API_URL = "https://api.practicesoftwaretesting.com";
 
 export async function registerUser(request: APIRequestContext) {
-  const id = randomUUID();
+  const id = randomUUID().slice(0, 8);
   const user = {
     first_name: "Test",
-    last_name: "Customer",
+    last_name: `Customer-${id}`,
     email: `test-${id}@example.com`,
     password: `Aa1!${id}`,
   };
