@@ -24,3 +24,21 @@ export async function registerUser(request: APIRequestContext) {
 
   return user;
 }
+
+export async function failLogin(
+  request: APIRequestContext,
+  email: string,
+  times: number,
+) {
+  for (let attempt = 1; attempt <= times; attempt++) {
+    const response = await request.post(`${API_URL}/users/login`, {
+      data: { email, password: "Wrong-password1!" },
+    });
+
+    if (response.status() !== 401) {
+      throw new Error(
+        `Wrong login ${attempt} should return 401, got ${response.status()}`,
+      );
+    }
+  }
+}
