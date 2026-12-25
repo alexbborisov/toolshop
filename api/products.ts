@@ -5,7 +5,8 @@ type Product = {
   id: string;
   name: string;
   price: number;
-  in_stock: boolean;
+  in_stock?: boolean;
+  stock?: number;
   is_rental: boolean;
   is_location_offer: boolean;
 };
@@ -22,7 +23,9 @@ export async function getRegularProducts(request: APIRequestContext) {
   const products: Product[] = (await response.json()).data;
   const regularProducts = products.filter(
     (product) =>
-      product.in_stock && !product.is_rental && !product.is_location_offer,
+      (product.in_stock || product.stock) &&
+      !product.is_rental &&
+      !product.is_location_offer,
   );
 
   if (regularProducts.length === 0) {
