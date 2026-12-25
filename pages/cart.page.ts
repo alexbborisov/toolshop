@@ -6,6 +6,8 @@ export class CartPage {
   readonly productName: Locator;
   readonly quantity: Locator;
   readonly itemTotal: Locator;
+  readonly subtotal: Locator;
+  readonly discount: Locator;
   readonly cartTotal: Locator;
 
   constructor(private readonly page: Page) {
@@ -14,6 +16,8 @@ export class CartPage {
     this.productName = page.getByTestId("product-title");
     this.quantity = page.getByTestId("product-quantity");
     this.itemTotal = page.getByTestId("line-price");
+    this.subtotal = page.getByTestId("cart-subtotal");
+    this.discount = page.getByTestId("cart-discount");
     this.cartTotal = page.getByTestId("cart-total");
   }
 

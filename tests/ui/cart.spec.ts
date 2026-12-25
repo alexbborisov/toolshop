@@ -1,5 +1,5 @@
 import { getCart } from "../../api/carts";
-import { getRegularProducts } from "../../api/products";
+import { getRegularProducts, getRental } from "../../api/products";
 import { test, expect } from "../../fixtures/test";
 import { CartPage } from "../../pages/cart.page";
 import { ProductPage } from "../../pages/product.page";
@@ -74,5 +74,42 @@ test.describe("Cart", () => {
     ).toEqual([
       expect.objectContaining({ product_id: second.id, quantity: 1 }),
     ]);
+  });
+
+  test("customer gets 15% off for a rental and a normal product together", async ({
+    page,
+    request,
+  }) => {
+    const productPage = new ProductPage(page);
+    const cartPage = new CartPage(page);
+    const [product] = await getRegularProducts(request);
+    const rental = await getRental(request);
+    const subtotal = product.price + rental.price;
+    const discount = subtotal * 0.15;
+
+    await productPage.open(product.id);
+    await expect(productPage.name).toHaveText(product.name);
+    await productPage.addToCart();
+    await expect(cartPage.cartCount).toHaveText("1");
+
+    await productPage.open(rental.id);
+    await expect(productPage.name).toHaveText(rental.name);
+    await productPage.addToCart();
+    await expect(cartPage.cartCount).toHaveText("2");
+
+    await cartPage.open();
+    await expect(
+      cartPage.cartTotal,
+      "Cart total should be 15% lower",
+    ).toHaveText(`$${(subtotal - discount).toFixed(2)}`);
+    await expect(cartPage.subtotal).toHaveText(`$${subtotal.toFixed(2)}`);
+    await expect(cartPage.discount).toContainText(`$${discount.toFixed(2)}`);
+
+    await cartPage.removeProduct(rental.name);
+    await expect(
+      cartPage.cartTotal,
+      "Cart total should go back to the normal price",
+    ).toHaveText(`$${product.price.toFixed(2)}`);
+    await expect(cartPage.discount).toBeHidden();
   });
 });
