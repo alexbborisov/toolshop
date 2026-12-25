@@ -11,8 +11,11 @@ type Product = {
   is_location_offer: boolean;
 };
 
-export async function getRegularProducts(request: APIRequestContext) {
-  const response = await request.get(`${shop.apiUrl}/products`);
+async function getProducts(
+  request: APIRequestContext,
+  query = "",
+): Promise<Product[]> {
+  const response = await request.get(`${shop.apiUrl}/products${query}`);
 
   if (response.status() !== 200) {
     throw new Error(
@@ -20,7 +23,11 @@ export async function getRegularProducts(request: APIRequestContext) {
     );
   }
 
-  const products: Product[] = (await response.json()).data;
+  return (await response.json()).data;
+}
+
+export async function getRegularProducts(request: APIRequestContext) {
+  const products = await getProducts(request);
   const regularProducts = products.filter(
     (product) =>
       (product.in_stock || product.stock) &&
@@ -33,4 +40,14 @@ export async function getRegularProducts(request: APIRequestContext) {
   }
 
   return regularProducts;
+}
+
+export async function getRental(request: APIRequestContext) {
+  const [rental] = await getProducts(request, "?is_rental=true");
+
+  if (!rental) {
+    throw new Error("The shop has no rentals");
+  }
+
+  return rental;
 }
