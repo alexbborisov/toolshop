@@ -3,7 +3,6 @@ import type { APIRequestContext } from "@playwright/test";
 import { shop } from "../shop";
 
 export async function registerUser(request: APIRequestContext) {
-  // Letters only, because the buggy shop rejects numbers and dashes in a last name
   const id = randomUUID()
     .slice(0, 8)
     .replace(/\d/g, (digit) => "ghijklmnop"[Number(digit)]);
