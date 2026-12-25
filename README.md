@@ -14,17 +14,6 @@ A passing test should tell me that the shop works correctly. For that, the test 
 - **Every test prepares its own data.** It never depends on another test or on something that happens to be on the site.
 - **I make every test fail once.** If I break it on purpose and it still passes, it isn't checking anything.
 
-## What is covered
-
-**Login**
-
-- Customer can log in and see their account
-- Customer cannot log in with a wrong password
-- Customer can still log in after 2 wrong passwords
-- Account locks after 3 wrong passwords
-
-Next: cart, products and checkout.
-
 ## Run it
 
 You need Node.js 20 or newer.
@@ -65,15 +54,31 @@ To watch the tests step by step, add `--ui` to either test command.
 | `tests` | The tests and their checks |
 | `pages` | Page objects: locators and actions, no checks |
 | `fixtures` | What a test needs before it starts, such as a new customer |
-| `api` | Calls to the Toolshop API, used to prepare test data |
+| `api` | Calls to the Toolshop API, used to prepare test data and check what was saved |
 | `shop.ts` | The addresses and settings of the correct and the buggy shop |
 
-- **Every test gets a new customer** from a fixture, so tests can run in parallel and in any order.
-- **Setup goes through the API, the behaviour under test goes through the browser.** It is faster, and a failure points to the right place.
-- **Locators use the site's `data-test` attributes**, so a change in text, language or design doesn't break them.
+- **Tests never share a customer or a cart**, so they can run in parallel and in any order.
+- **Setup goes through the API where possible, the behaviour under test goes through the browser.** It is faster, and a failure points to the right place.
+- **Locators use the site's `data-test` attributes** where they exist, so a change in text, language or design doesn't break them.
 - **No retries locally.** An unstable test should be noticed, not hidden.
 
 ## Good to know
 
 - Toolshop is a public site I don't control. If its API is down, the tests fail during setup with the status code it returned.
 - The customers created by the tests stay in Toolshop, because only an admin can delete them. They use made-up names and `example.com` emails.
+
+## What is covered
+
+**Login**
+
+- Customer can log in and see their account
+- Customer cannot log in with a wrong password
+- Customer can still log in after 2 wrong passwords
+- Account locks after 3 wrong passwords
+
+**Cart**
+
+- Customer can add a product and change its quantity in the cart
+- Customer can remove a product from the cart
+
+Next: products and checkout.
