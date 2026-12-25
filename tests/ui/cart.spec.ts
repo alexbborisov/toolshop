@@ -38,4 +38,41 @@ test.describe("Cart", () => {
       expect.objectContaining({ product_id: product.id, quantity: 3 }),
     ]);
   });
+
+  test("customer can remove a product from the cart", async ({
+    page,
+    request,
+  }) => {
+    const productPage = new ProductPage(page);
+    const cartPage = new CartPage(page);
+    const [first, second] = await getRegularProducts(request);
+
+    await productPage.open(first.id);
+    await expect(productPage.name).toHaveText(first.name);
+    await productPage.addToCart();
+    await expect(cartPage.cartCount).toHaveText("1");
+
+    await productPage.open(second.id);
+    await expect(productPage.name).toHaveText(second.name);
+    await productPage.addToCart();
+    await expect(cartPage.cartCount).toHaveText("2");
+
+    await cartPage.open();
+    await expect(cartPage.productName).toHaveText([first.name, second.name]);
+
+    await cartPage.removeProduct(first.name);
+    await expect(
+      cartPage.productName,
+      "Only the second product should be left in the cart",
+    ).toHaveText([second.name]);
+    await expect(cartPage.cartTotal).toHaveText(`$${second.price.toFixed(2)}`);
+
+    const cart = await getCart(request, await productPage.getCartId());
+    expect(
+      cart.cart_items,
+      "Saved cart should have only the second product",
+    ).toEqual([
+      expect.objectContaining({ product_id: second.id, quantity: 1 }),
+    ]);
+  });
 });

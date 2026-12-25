@@ -2,10 +2,12 @@ import type { Locator, Page } from "@playwright/test";
 import { shop } from "../shop";
 
 export class ProductPage {
+  readonly name: Locator;
   readonly addToCartButton: Locator;
   readonly message: Locator;
 
   constructor(private readonly page: Page) {
+    this.name = page.getByTestId("product-name");
     this.addToCartButton = page.getByTestId("add-to-cart");
     this.message = page.getByRole("alert");
   }
