@@ -80,5 +80,6 @@ To watch the tests step by step, add `--ui` to either test command.
 
 - Customer can add a product and change its quantity in the cart
 - Customer can remove a product from the cart
+- Customer gets 15% off for a rental and a normal product together
 
 Next: products and checkout.
