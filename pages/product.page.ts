@@ -17,4 +17,16 @@ export class ProductPage {
   async addToCart() {
     await this.addToCartButton.click();
   }
+
+  async getCartId() {
+    const cartId = await this.page.evaluate(() =>
+      sessionStorage.getItem("cart_id"),
+    );
+
+    if (!cartId) {
+      throw new Error("The browser has no cart id");
+    }
+
+    return cartId;
+  }
 }
