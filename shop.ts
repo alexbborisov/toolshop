@@ -4,6 +4,7 @@ const shops = {
     pathPrefix: "",
     apiUrl: "https://api.practicesoftwaretesting.com",
     requiredUserFields: {},
+    outOfStock: { in_stock: false },
   },
   buggy: {
     url: "https://with-bugs.practicesoftwaretesting.com",
@@ -15,6 +16,7 @@ const shops = {
       country: "NL",
       dob: "1990-01-01",
     },
+    outOfStock: { stock: 0 },
   },
 };
 
