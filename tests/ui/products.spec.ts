@@ -1,3 +1,4 @@
+import { getRegularProducts } from "../../api/products";
 import { test, expect } from "../../fixtures/test";
 import { ProductsPage } from "../../pages/products.page";
 
@@ -15,6 +16,31 @@ test.describe("Products", () => {
 
       expect(prices[0], "Page should show product prices").toBeGreaterThan(0);
       expect(prices, "Prices should go from low to high").toEqual(lowToHigh);
+    }).toPass({ timeout: 5_000 });
+  });
+
+  test("customer sees only matching products after a search", async ({
+    page,
+    request,
+  }) => {
+    const productsPage = new ProductsPage(page);
+    const [product] = await getRegularProducts(request);
+    const [word] = product.name.toLowerCase().split(" ").slice(-1);
+
+    await productsPage.open();
+    await expect(productsPage.productName.first()).toBeVisible();
+    await productsPage.search(word);
+
+    await expect(async () => {
+      const names = await productsPage.getNames();
+      const matching = names.filter((name) =>
+        name.toLowerCase().includes(word),
+      );
+
+      expect(names, "Search should find the product").toContain(product.name);
+      expect(names, `Every product should have "${word}" in its name`).toEqual(
+        matching,
+      );
     }).toPass({ timeout: 5_000 });
   });
 });
