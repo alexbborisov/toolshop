@@ -5,11 +5,13 @@ export class ProductPage {
   readonly name: Locator;
   readonly addToCartButton: Locator;
   readonly message: Locator;
+  readonly outOfStock: Locator;
 
   constructor(private readonly page: Page) {
     this.name = page.getByTestId("product-name");
     this.addToCartButton = page.getByTestId("add-to-cart");
     this.message = page.getByRole("alert");
+    this.outOfStock = page.getByTestId("out-of-stock");
   }
 
   async open(productId: string) {

@@ -1,5 +1,10 @@
-import { getRegularProducts } from "../../api/products";
+import {
+  buildOutOfStockProduct,
+  getProduct,
+  getRegularProducts,
+} from "../../api/products";
 import { test, expect } from "../../fixtures/test";
+import { ProductPage } from "../../pages/product.page";
 import { ProductsPage } from "../../pages/products.page";
 
 test.describe("Products", () => {
@@ -42,5 +47,24 @@ test.describe("Products", () => {
         matching,
       );
     }).toPass({ timeout: 5_000 });
+  });
+
+  test("customer cannot buy a product that is out of stock", async ({
+    page,
+    request,
+  }) => {
+    const productPage = new ProductPage(page);
+    const [{ id }] = await getRegularProducts(request);
+    const product = await getProduct(request, id);
+
+    // Mocked because stock changes on the shared shop, so a product that is out of stock is not guaranteed.
+    await page.route(`**/products/${id}`, (route) =>
+      route.fulfill({ json: buildOutOfStockProduct(product) }),
+    );
+
+    await productPage.open(id);
+    await expect(productPage.name).toHaveText(product.name);
+    await expect(productPage.outOfStock).toHaveText("Out of stock");
+    await expect(productPage.addToCartButton).toBeDisabled();
   });
 });
