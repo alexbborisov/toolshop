@@ -14,6 +14,16 @@ const shops = {
       },
     },
     outOfStock: { in_stock: false },
+    hasCartApi: true,
+    invoiceFields: {
+      billing_street: "Hoppenbrouwerlaan",
+      billing_city: "Banholt",
+      billing_state: "Gelderland",
+      billing_country: "NL",
+      billing_postal_code: "3511AA",
+      payment_method: "cash-on-delivery",
+      payment_details: {},
+    },
   },
   buggy: {
     url: "https://with-bugs.practicesoftwaretesting.com",
@@ -28,6 +38,15 @@ const shops = {
       dob: "1990-01-01",
     },
     outOfStock: { stock: 0 },
+    hasCartApi: false,
+    invoiceFields: {
+      billing_address: "Test street 1",
+      billing_city: "Utrecht",
+      billing_state: "Utrecht",
+      billing_country: "NL",
+      billing_postcode: "3511AA",
+      payment_method: "Cash on Delivery",
+    },
   },
 };
 

@@ -24,7 +24,7 @@ export async function registerUser(request: APIRequestContext) {
     );
   }
 
-  return user;
+  return { ...user, id: (await response.json()).id };
 }
 
 export async function getToken(

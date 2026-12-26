@@ -95,4 +95,7 @@ To watch the tests step by step, add `--ui` to either test command.
 
 - Customer can buy a product, and the order is saved as an invoice
 
-Next: API tests for who can see an invoice.
+**Invoices**
+
+- API: invoices cannot be read without logging in
+- API: customer cannot open another customer's invoice
