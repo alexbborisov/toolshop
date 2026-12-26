@@ -6,17 +6,15 @@ Toolshop also has a [buggy version](https://with-bugs.practicesoftwaretesting.co
 
 ## My approach
 
-A passing test should tell me that the shop works correctly. For that, the test has to know the right answer before it looks at the page.
+Before I write a test, I check Toolshop's [user stories](https://testsmith-io.github.io/practice-software-testing/#/user-stories/v5) to see what should happen. If the site does something else, I identify that as a bug, and the test stays as it is.
 
-- **The right answer comes from the requirements.** I use Toolshop's [user stories](https://testsmith-io.github.io/practice-software-testing/#/user-stories/v5). If the site does something different, I report a bug. I don't change the test to match it.
-- **I test what a customer does.** Every test is a real scenario: the customer does something and gets a result.
-- **I test more than the happy path.** What happens when a customer makes a mistake, reaches a limit or tries something they shouldn't matters just as much.
-- **Every test prepares its own data.** It never depends on another test or on something that happens to be on the site.
-- **I make every test fail once.** If I break it on purpose and it still passes, it isn't checking anything.
+I test things a customer would really do, like buying a product or mistyping a password. Each test creates the customers and carts it needs, so I can run any test on its own.
+
+When a test is finished, I break it on purpose to make sure it can fail.
 
 ## Run it
 
-You need Node.js 20 or newer.
+You need Node.js 22 or newer.
 
 **1. Install the project**
 
@@ -33,10 +31,16 @@ npx playwright install chromium
 npx playwright test
 ```
 
-**3. Run the same tests on the buggy shop.** Some should fail, because they found a bug.
+**3. Run the same tests on the buggy shop.** Some should fail, because they found a [bug](#bugs-found).
 
 ```bash
 SHOP=buggy npx playwright test
+```
+
+On Windows, use PowerShell:
+
+```powershell
+$env:SHOP="buggy"; npx playwright test; Remove-Item Env:SHOP
 ```
 
 **4. Open the report** to see what failed, with screenshots.
@@ -58,15 +62,15 @@ To watch the tests step by step, add `--ui` to either test command.
 | `shop.ts` | The addresses and settings of the correct and the buggy shop |
 
 - **Tests never share a customer or a cart**, so they can run in parallel and in any order.
-- **Setup goes through the API where possible, the behaviour under test goes through the browser.** It is faster, and a failure points to the right place.
+- **Setup goes through the API where possible.** It is faster, and a failure points to the right place. The test itself uses the browser, except for the API tests.
 - **The tests use the real shop, and I mock only what I can't rely on.** For example, no product is guaranteed to be out of stock, so that test changes the stock in the shop's response. An API test checks that the mocked product still has the same fields as a real one.
 - **Locators use the site's `data-test` attributes** where they exist, so a change in text, language or design doesn't break them.
-- **No retries locally.** An unstable test should be noticed, not hidden.
+- **No retries.** An unstable test should be noticed, not hidden.
 
 ## Good to know
 
 - Toolshop is a public site I don't control. If its API is down, the tests fail during setup with the status code it returned.
-- The customers created by the tests stay in Toolshop, because only an admin can delete them. They use made-up names and `example.com` emails.
+- The customers and orders created by the tests stay in Toolshop. The customers use made-up names and `example.com` emails.
 
 ## What is covered
 
@@ -99,3 +103,19 @@ To watch the tests step by step, add `--ui` to either test command.
 
 - API: invoices cannot be read without logging in
 - API: customer cannot open another customer's invoice
+
+## Bugs found
+
+All of these are on the buggy shop.
+
+| Area | Bug |
+| --- | --- |
+| Invoices | Anyone can read invoices without logging in |
+| Invoices | A customer can open another customer's invoice |
+| Login | The account doesn't lock after 3 wrong passwords |
+| Login | The menu shows "User Data not found" instead of the customer's name |
+| Cart | Adding a product shows an error message |
+| Cart | Removing a product does nothing |
+| Cart | There is no 15% discount for a rental and a normal product together |
+| Checkout | Cash on Delivery asks for account details |
+| Products | "Price (Low - High)" shows the most expensive products first |
