@@ -91,4 +91,8 @@ To watch the tests step by step, add `--ui` to either test command.
 - Customer can filter products by brand and category together
 - API: out of stock product has the same fields as a real one
 
-Next: checkout.
+**Checkout**
+
+- Customer can buy a product, and the order is saved as an invoice
+
+Next: API tests for who can see an invoice.
