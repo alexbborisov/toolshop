@@ -59,6 +59,7 @@ To watch the tests step by step, add `--ui` to either test command.
 
 - **Tests never share a customer or a cart**, so they can run in parallel and in any order.
 - **Setup goes through the API where possible, the behaviour under test goes through the browser.** It is faster, and a failure points to the right place.
+- **The tests use the real shop, and I mock only what I can't rely on.** For example, no product is guaranteed to be out of stock, so that test changes the stock in the shop's response. An API test checks that the mocked product still has the same fields as a real one.
 - **Locators use the site's `data-test` attributes** where they exist, so a change in text, language or design doesn't break them.
 - **No retries locally.** An unstable test should be noticed, not hidden.
 
@@ -82,4 +83,12 @@ To watch the tests step by step, add `--ui` to either test command.
 - Customer can remove a product from the cart
 - Customer gets 15% off for a rental and a normal product together
 
-Next: products and checkout.
+**Products**
+
+- Customer can sort products by price, low to high
+- Customer sees only matching products after a search
+- Customer cannot buy a product that is out of stock
+- Customer can filter products by brand and category together
+- API: out of stock product has the same fields as a real one
+
+Next: checkout.
