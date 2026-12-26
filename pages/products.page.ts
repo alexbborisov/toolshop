@@ -17,4 +17,9 @@ export class ProductsPage {
   async sortBy(option: string) {
     await this.sort.selectOption({ label: option });
   }
+
+  async getPrices() {
+    const prices = await this.productPrice.allTextContents();
+    return prices.map((price) => Number(price.replace("$", "")));
+  }
 }
