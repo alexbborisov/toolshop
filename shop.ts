@@ -3,7 +3,16 @@ const shops = {
     url: "https://practicesoftwaretesting.com",
     pathPrefix: "",
     apiUrl: "https://api.practicesoftwaretesting.com",
-    requiredUserFields: {},
+    requiredUserFields: {
+      address: {
+        street: "Hoppenbrouwerlaan",
+        house_number: "1",
+        city: "Banholt",
+        state: "Gelderland",
+        country: "NL",
+        postal_code: "3511AA",
+      },
+    },
     outOfStock: { in_stock: false },
   },
   buggy: {
@@ -13,7 +22,9 @@ const shops = {
     requiredUserFields: {
       address: "Test street 1",
       city: "Utrecht",
+      state: "Utrecht",
       country: "NL",
+      postcode: "3511AA",
       dob: "1990-01-01",
     },
     outOfStock: { stock: 0 },
