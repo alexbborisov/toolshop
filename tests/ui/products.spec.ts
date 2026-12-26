@@ -1,5 +1,6 @@
 import {
   buildOutOfStockProduct,
+  getAllProducts,
   getProduct,
   getRegularProducts,
 } from "../../api/products";
@@ -66,5 +67,31 @@ test.describe("Products", () => {
     await expect(productPage.name).toHaveText(product.name);
     await expect(productPage.outOfStock).toHaveText("Out of stock");
     await expect(productPage.addToCartButton).toBeDisabled();
+  });
+
+  test("customer can filter products by brand and category together", async ({
+    page,
+    request,
+  }) => {
+    const productsPage = new ProductsPage(page);
+    const allProducts = await getAllProducts(request);
+    const { brand, category } = allProducts[0];
+    const matchingNames = allProducts
+      .filter(
+        (product) =>
+          product.brand.id === brand.id && product.category.id === category.id,
+      )
+      .map((product) => product.name)
+      .sort();
+
+    await productsPage.open();
+    await productsPage.filterByBrand(brand.id);
+    await productsPage.filterByCategory(category.id);
+
+    await expect
+      .poll(async () => (await productsPage.getNames()).sort(), {
+        message: "Only products of this brand and category should be shown",
+      })
+      .toEqual(matchingNames);
   });
 });

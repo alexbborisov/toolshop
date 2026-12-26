@@ -29,6 +29,14 @@ export class ProductsPage {
     await this.searchButton.click();
   }
 
+  async filterByBrand(brandId: string) {
+    await this.page.getByTestId(`brand-${brandId}`).check();
+  }
+
+  async filterByCategory(categoryId: string) {
+    await this.page.getByTestId(`category-${categoryId}`).check();
+  }
+
   async getNames() {
     const names = await this.productName.allTextContents();
     return names.map((name) => name.trim());

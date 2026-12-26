@@ -9,6 +9,8 @@ type Product = {
   stock?: number;
   is_rental: boolean;
   is_location_offer: boolean;
+  brand: { id: string };
+  category: { id: string };
 };
 
 async function getProducts(
@@ -24,6 +26,18 @@ async function getProducts(
   }
 
   return (await response.json()).data;
+}
+
+export async function getAllProducts(request: APIRequestContext) {
+  const allProducts: Product[] = [];
+  let products = await getProducts(request);
+
+  for (let page = 2; products.length > 0; page++) {
+    allProducts.push(...products);
+    products = await getProducts(request, `?page=${page}`);
+  }
+
+  return allProducts;
 }
 
 export async function getRegularProducts(request: APIRequestContext) {
