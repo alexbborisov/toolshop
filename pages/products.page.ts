@@ -30,11 +30,21 @@ export class ProductsPage {
   }
 
   async filterByBrand(brandId: string) {
-    await this.page.getByTestId(`brand-${brandId}`).check();
+    await this.applyFilter(`brand-${brandId}`);
   }
 
   async filterByCategory(categoryId: string) {
-    await this.page.getByTestId(`category-${categoryId}`).check();
+    await this.applyFilter(`category-${categoryId}`);
+  }
+
+  private async applyFilter(testId: string) {
+    const filteredProducts = this.page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/products" &&
+        response.request().method() !== "OPTIONS",
+    );
+    await this.page.getByTestId(testId).check();
+    await filteredProducts;
   }
 
   async getNames() {

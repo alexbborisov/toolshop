@@ -85,6 +85,7 @@ test.describe("Products", () => {
       .sort();
 
     await productsPage.open();
+    await expect(productsPage.productName.first()).toBeVisible();
     await productsPage.filterByBrand(brand.id);
     await productsPage.filterByCategory(category.id);
 
