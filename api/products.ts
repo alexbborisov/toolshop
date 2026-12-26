@@ -51,3 +51,22 @@ export async function getRental(request: APIRequestContext) {
 
   return rental;
 }
+
+export async function getProduct(
+  request: APIRequestContext,
+  productId: string,
+): Promise<Product> {
+  const response = await request.get(`${shop.apiUrl}/products/${productId}`);
+
+  if (response.status() !== 200) {
+    throw new Error(
+      `Could not get the product: ${response.status()} ${await response.text()}`,
+    );
+  }
+
+  return response.json();
+}
+
+export function buildOutOfStockProduct(product: Product): Product {
+  return { ...product, ...shop.outOfStock };
+}
