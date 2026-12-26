@@ -27,6 +27,24 @@ export async function registerUser(request: APIRequestContext) {
   return user;
 }
 
+export async function getToken(
+  request: APIRequestContext,
+  email: string,
+  password: string,
+): Promise<string> {
+  const response = await request.post(`${shop.apiUrl}/users/login`, {
+    data: { email, password },
+  });
+
+  if (response.status() !== 200) {
+    throw new Error(
+      `Could not log in: ${response.status()} ${await response.text()}`,
+    );
+  }
+
+  return (await response.json()).access_token;
+}
+
 export async function failLogin(
   request: APIRequestContext,
   email: string,

@@ -20,3 +20,15 @@ export async function getCart(
 
   return response.json();
 }
+
+export async function cartExists(request: APIRequestContext, cartId: string) {
+  const response = await request.get(`${shop.apiUrl}/carts/${cartId}`);
+
+  if (response.status() !== 200 && response.status() !== 404) {
+    throw new Error(
+      `Could not check the cart: ${response.status()} ${await response.text()}`,
+    );
+  }
+
+  return response.status() === 200;
+}
