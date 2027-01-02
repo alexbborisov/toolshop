@@ -17,9 +17,10 @@ test.describe("Cart", () => {
 
     await productPage.open(product.id);
     await productPage.addToCart();
-    await expect(productPage.message).toHaveText(
-      "Product added to shopping cart.",
-    );
+    await expect(
+      productPage.message,
+      "Customer should see that the product was added",
+    ).toHaveText("Product added to shopping cart.");
 
     await cartPage.open();
     await expect(cartPage.productName).toHaveText(product.name);
