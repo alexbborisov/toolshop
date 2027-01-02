@@ -2,7 +2,7 @@
 
 My portfolio project: automated tests for [Toolshop](https://practicesoftwaretesting.com), a public practice shop, built with Playwright and TypeScript.
 
-Toolshop also has a [buggy version](https://with-bugs.practicesoftwaretesting.com). The same tests run on both: they pass on the correct shop and fail where the buggy one is broken.
+Toolshop also has a [buggy version](https://with-bugs.practicesoftwaretesting.com). The same 15 tests run on both: all of them pass on the correct shop, and 9 fail on the buggy one, each because of a [real bug](#bugs-found).
 
 ## My approach
 
@@ -31,7 +31,7 @@ npx playwright install chromium
 npx playwright test
 ```
 
-**3. Run the same tests on the buggy shop.** Some should fail, because they found a [bug](#bugs-found).
+**3. Run the same tests on the buggy shop.** 9 of the 15 should fail, because they found a [bug](#bugs-found).
 
 ```bash
 SHOP=buggy npx playwright test
